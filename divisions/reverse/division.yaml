@@ -1,0 +1,28 @@
+id: reverse
+name: "Reverse Engineering"
+description: "Static/dynamic analysis in controlled environments."
+risk_level: high
+workspace_template:
+  - samples
+  - projects
+  - notes
+  - reports
+tool_registry:
+  - name: ghidra
+    purpose: "Reverse engineering suite"
+    source: "NSA GitHub official"
+    license: "Apache-2.0"
+    install_method: "official release verified"
+    status: PLANNED
+    version_check: "ghidraRun --help"
+    isolation: vm-or-container
+    notes: "No untrusted samples on host."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

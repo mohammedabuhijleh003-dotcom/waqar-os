@@ -1,0 +1,47 @@
+id: web
+name: "Web Security"
+description: "Web application security testing and HTTP analysis for authorized targets."
+risk_level: high
+workspace_template:
+  - targets
+  - recon
+  - requests
+  - reports
+  - notes
+tool_registry:
+  - name: burpsuite
+    purpose: "Web proxy/testing platform"
+    source: "PortSwigger official"
+    license: "Proprietary/community"
+    install_method: "official download verified"
+    status: PLANNED
+    version_check: "burpsuite --version"
+    isolation: host-with-proxy-scope
+    notes: "Do not proxy personal traffic by default."
+  - name: owasp-zap
+    purpose: "Web app scanner/proxy"
+    source: "OWASP/ZAP official"
+    license: "Apache-2.0"
+    install_method: "Flatpak/official package reviewed"
+    status: PLANNED
+    version_check: "zaproxy -version"
+    isolation: container-or-flatpak
+    notes: ""
+  - name: ffuf
+    purpose: "Web fuzzing"
+    source: "GitHub official releases / Fedora"
+    license: "MIT"
+    install_method: "dnf or verified release"
+    status: PLANNED
+    version_check: "ffuf -V"
+    isolation: host
+    notes: "Authorized targets only."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

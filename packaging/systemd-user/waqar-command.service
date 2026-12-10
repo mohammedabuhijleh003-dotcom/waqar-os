@@ -1,0 +1,12 @@
+[Unit]
+Description=WAQAR COMMAND user session service (optional)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/waqar-os/venv/bin/waqar-command
+Restart=on-failure
+# No root. No privileged capabilities.
+
+[Install]
+WantedBy=default.target

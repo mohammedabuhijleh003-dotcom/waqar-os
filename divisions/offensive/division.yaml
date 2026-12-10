@@ -1,0 +1,39 @@
+id: offensive
+name: "Offensive Security"
+description: "Authorized security assessment workflows, lab tooling registry, and controlled engagement workspaces."
+risk_level: high
+workspace_template:
+  - engagements
+  - scopes
+  - notes
+  - reports
+  - evidence
+  - tools
+tool_registry:
+  - name: nmap
+    purpose: "Network/service discovery in authorized scopes"
+    source: "Fedora repos / nmap.org"
+    license: "Nmap license"
+    install_method: "dnf (approved)"
+    status: PLANNED
+    version_check: "nmap --version"
+    isolation: container-or-host-review
+    notes: "Authorized use only."
+  - name: metasploit-framework
+    purpose: "Exploit framework for authorized labs"
+    source: "Rapid7 official"
+    license: "BSD-3-Clause style (see upstream)"
+    install_method: "official package/repo reviewed"
+    status: PLANNED
+    version_check: "msfconsole --version"
+    isolation: vm-or-container
+    notes: "High risk; isolated lab only."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

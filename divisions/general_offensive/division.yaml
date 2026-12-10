@@ -1,0 +1,56 @@
+id: general_offensive
+name: "General Offensive / ?????? ???"
+description: "General authorized offensive security operations: recon, exploitation frameworks, password testing, wireless auditing, and post-exploitation labs."
+risk_level: high
+workspace_template:
+  - engagements
+  - payloads
+  - reports
+  - notes
+  - loot
+tool_registry:
+  - name: metasploit-framework
+    purpose: "Exploitation framework (authorized labs only)"
+    source: "Rapid7 official"
+    license: "BSD-3-Clause style (see upstream)"
+    install_method: "official package/repo reviewed"
+    status: PLANNED
+    version_check: "msfconsole --version"
+    isolation: vm-or-container
+    notes: "High risk; isolated lab only."
+  - name: sqlmap
+    purpose: "SQL injection testing (authorized only)"
+    source: "sqlmap.org / GitHub official"
+    license: "GPL-2.0"
+    install_method: "dnf/pipx reviewed"
+    status: PLANNED
+    version_check: "sqlmap --version"
+    isolation: container
+    notes: "Authorized scope only."
+  - name: hydra
+    purpose: "Credential testing (authorized only)"
+    source: "Fedora repos"
+    license: "AGPL-3.0"
+    install_method: "dnf (approved)"
+    status: PLANNED
+    version_check: "hydra -h"
+    isolation: container-or-vm
+    notes: "Authorized targets only."
+  - name: john
+    purpose: "Password auditing"
+    source: "Fedora repos / OpenWall"
+    license: "GPL-2.0"
+    install_method: "dnf (approved)"
+    status: PLANNED
+    version_check: "john --version"
+    isolation: host-or-container
+    notes: "Use only on authorized hashes/data."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

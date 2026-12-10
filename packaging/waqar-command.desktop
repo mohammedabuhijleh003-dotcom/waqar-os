@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WAQAR COMMAND
+GenericName=Cyber Warden Control Center
+Comment=WAQAR OS control center (BLACK OPS)
+Exec=waqar-command
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Security;Utility;
+Keywords=security;ctf;forensics;network;ai;waqar;
+StartupNotify=true

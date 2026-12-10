@@ -1,0 +1,37 @@
+id: binary
+name: "Pwn and Binary Lab"
+description: "Controlled binary exploitation learning and CTF workflows."
+risk_level: high
+workspace_template:
+  - challenges
+  - exploits
+  - notes
+  - pwntools
+tool_registry:
+  - name: gdb
+    purpose: "Debugger"
+    source: "Fedora repos"
+    license: "GPL"
+    install_method: "dnf"
+    status: PLANNED
+    version_check: "gdb --version"
+    isolation: container-or-vm
+    notes: ""
+  - name: pwntools
+    purpose: "CTF exploit dev library"
+    source: "PyPI official"
+    license: "MIT"
+    install_method: "pip/venv reviewed"
+    status: PLANNED
+    version_check: "python -c 'import pwn'"
+    isolation: venv
+    notes: "Use venv; no system-wide pip as root."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

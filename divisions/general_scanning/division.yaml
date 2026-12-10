@@ -1,0 +1,55 @@
+id: general_scanning
+name: "General Scanning / ??? ???"
+description: "General scanning and assessment: ports, services, web, vulnerabilities, and network discovery for authorized targets."
+risk_level: high
+workspace_template:
+  - scans
+  - reports
+  - targets
+  - notes
+tool_registry:
+  - name: nmap
+    purpose: "Network/service discovery"
+    source: "Fedora repos / nmap.org"
+    license: "Nmap license"
+    install_method: "dnf (approved)"
+    status: PLANNED
+    version_check: "nmap --version"
+    isolation: container-or-host-review
+    notes: "Authorized use only."
+  - name: rustscan
+    purpose: "Fast port scanning"
+    source: "GitHub official"
+    license: "GPL-3.0"
+    install_method: "cargo/official release reviewed"
+    status: PLANNED
+    version_check: "rustscan --version"
+    isolation: container
+    notes: "Authorized use only."
+  - name: nuclei
+    purpose: "Template-based vulnerability scanning"
+    source: "ProjectDiscovery official"
+    license: "MIT"
+    install_method: "official release reviewed"
+    status: PLANNED
+    version_check: "nuclei --version"
+    isolation: container
+    notes: "Authorized targets only; review templates."
+  - name: openvas
+    purpose: "Vulnerability scanning framework (heavy)"
+    source: "Greenbone official"
+    license: "GPL"
+    install_method: "container/appliance reviewed"
+    status: PLANNED
+    version_check: "gvmd --version"
+    isolation: vm-or-container
+    notes: "Resource heavy; deploy only when approved."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for scanning workloads. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

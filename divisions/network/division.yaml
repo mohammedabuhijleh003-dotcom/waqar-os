@@ -1,0 +1,37 @@
+id: network
+name: "Network Intelligence"
+description: "Network discovery, protocol analysis, and traffic inspection."
+risk_level: high
+workspace_template:
+  - captures
+  - scopes
+  - analysis
+  - reports
+tool_registry:
+  - name: wireshark
+    purpose: "Packet analysis"
+    source: "Fedora repos"
+    license: "GPL-2.0+"
+    install_method: "dnf (approved)"
+    status: PLANNED
+    version_check: "wireshark --version"
+    isolation: host-with-capabilities-review
+    notes: "Avoid running as root; use capabilities policy."
+  - name: tcpdump
+    purpose: "CLI packet capture"
+    source: "Fedora repos"
+    license: "BSD"
+    install_method: "dnf"
+    status: PLANNED
+    version_check: "tcpdump --version"
+    isolation: host
+    notes: "Requires explicit privilege/capability."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

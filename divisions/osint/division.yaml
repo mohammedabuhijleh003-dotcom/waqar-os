@@ -1,0 +1,29 @@
+id: osint
+name: "OSINT Division"
+description: "Open-source intelligence collection and analysis with documentation discipline."
+risk_level: medium
+workspace_template:
+  - cases
+  - sources
+  - notes
+  - reports
+  - timelines
+tool_registry:
+  - name: theharvester
+    purpose: "OSINT gathering"
+    source: "Fedora/Kali/upstream reviewed"
+    license: "GPL-2.0"
+    install_method: "dnf/pipx reviewed"
+    status: PLANNED
+    version_check: "theHarvester -h"
+    isolation: container
+    notes: "Respect legal/ToS boundaries."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

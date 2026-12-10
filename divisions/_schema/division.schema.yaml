@@ -1,0 +1,29 @@
+title: WAQAR OS Division Manifest
+type: object
+required: [id, name, description, risk_level, workspace_template, tool_registry, isolation_policy, docs]
+properties:
+  id: {type: string}
+  name: {type: string}
+  description: {type: string}
+  risk_level: {type: string, enum: [low, medium, high, critical]}
+  workspace_template:
+    type: array
+    items: {type: string}
+  tool_registry:
+    type: array
+    items:
+      type: object
+      required: [name, purpose, source, license, install_method, status]
+      properties:
+        name: {type: string}
+        purpose: {type: string}
+        source: {type: string}
+        license: {type: string}
+        install_method: {type: string}
+        status: {type: string}
+        version_check: {type: string}
+        isolation: {type: string}
+        notes: {type: string}
+  isolation_policy: {type: object}
+  docs: {type: array, items: {type: string}}
+  quick_launch: {type: array}

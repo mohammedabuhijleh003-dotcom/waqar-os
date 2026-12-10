@@ -1,0 +1,28 @@
+id: cloud
+name: "Cloud Security"
+description: "Cloud security learning and authorized configuration auditing."
+risk_level: medium
+workspace_template:
+  - accounts
+  - audits
+  - notes
+  - reports
+tool_registry:
+  - name: awscli
+    purpose: "AWS CLI (authorized accounts only)"
+    source: "Fedora/AWS official"
+    license: "Apache-2.0"
+    install_method: "dnf/pipx reviewed"
+    status: PLANNED
+    version_check: "aws --version"
+    isolation: host-with-creds-review
+    notes: "No credentials in repo."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

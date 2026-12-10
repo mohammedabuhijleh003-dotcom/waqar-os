@@ -1,0 +1,37 @@
+id: ctf
+name: "CTF Operations"
+description: "Deep CTF competition and challenge management."
+risk_level: medium
+workspace_template:
+  - competitions
+  - templates
+  - writeups
+  - resources
+tool_registry:
+  - name: python3
+    purpose: "Scripting and challenge solving"
+    source: "Fedora repos"
+    license: "PSF"
+    install_method: "dnf"
+    status: PLANNED
+    version_check: "python3 --version"
+    isolation: host-or-venv
+    notes: ""
+  - name: ripgrep
+    purpose: "Fast searching"
+    source: "Fedora repos"
+    license: "MIT/Unlicense"
+    install_method: "dnf"
+    status: PLANNED
+    version_check: "rg --version"
+    isolation: host
+    notes: ""
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []

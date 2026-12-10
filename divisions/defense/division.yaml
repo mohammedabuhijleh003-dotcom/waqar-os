@@ -1,0 +1,38 @@
+id: defense
+name: "Defensive Security"
+description: "System monitoring, hardening, log analysis, and defensive tooling."
+risk_level: medium
+workspace_template:
+  - alerts
+  - hardening
+  - logs
+  - incident-notes
+  - reports
+tool_registry:
+  - name: firewalld
+    purpose: "Host firewall management"
+    source: "Fedora base"
+    license: "GPL-2.0+"
+    install_method: "Fedora base"
+    status: PLANNED
+    version_check: "firewall-cmd --version"
+    isolation: host
+    notes: "Never disable to bypass errors."
+  - name: audit
+    purpose: "Audit framework"
+    source: "Fedora repos"
+    license: "GPL-2.0+"
+    install_method: "dnf"
+    status: PLANNED
+    version_check: "auditctl -v"
+    isolation: host
+    notes: "Policy review required."
+isolation_policy:
+  default_network: restricted
+  host_mounts: []
+  secrets_mounts: []
+  requires_explicit_approval_for_host_access: true
+  notes: "Use rootless containers/VMs for untrusted or high-risk work. No host secrets by default."
+docs:
+  - README.md
+quick_launch: []
